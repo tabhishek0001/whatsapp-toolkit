@@ -1,7 +1,8 @@
-name: Deploy to GitHub Pages
-
+name: Validate and deploy WhatsApp Toolkit
 on:
   push:
+    branches: ["main"]
+  pull_request:
     branches: ["main"]
   workflow_dispatch:
 
@@ -15,7 +16,27 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check application JavaScript
+        run: node --check assets/js/app.js
+      - name: Validate tools, SEO pages and sitemap
+        run: node tests/validate.js
+      - name: Check required assets
+        run: test -s index.html && test -s assets/css/style.css && test -s assets/js/app.js && test -s sitemap.xml
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: validate
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -26,13 +47,6 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4

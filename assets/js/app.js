@@ -1,6 +1,21 @@
 (() => {
 'use strict';
 const $=s=>document.querySelector(s);
+const toolAliases={'click-to-chat':'click-to-chat','message-builder':'message-builder','campaign-builder':'campaign-builder','qr-generator':'qr-generator','link-checker':'link-checker'};
+function setTool(name,updateUrl=true){
+  const key=toolAliases[name]||'click-to-chat';
+  document.querySelectorAll('[data-tool]').forEach(button=>button.classList.toggle('active',button.dataset.tool===key));
+  document.querySelectorAll('[data-panel]').forEach(panel=>panel.classList.toggle('active',panel.dataset.panel===key));
+  if(updateUrl){const url=new URL(location.href);url.searchParams.set('tool',key);history.replaceState(null,'',url.pathname+url.search);}
+}
+document.querySelectorAll('[data-tool]').forEach(button=>button.addEventListener('click',()=>setTool(button.dataset.tool)));
+const requestedTool=new URLSearchParams(location.search).get('tool');
+setTool(requestedTool||'click-to-chat',false);
+const themeToggle=$('#themeToggle');
+function applyTheme(theme){document.body.classList.toggle('dark',theme==='dark');if(themeToggle){themeToggle.textContent=theme==='dark'?'☼':'◐';themeToggle.setAttribute('aria-label',theme==='dark'?'Switch to light theme':'Switch to dark theme');themeToggle.title=theme==='dark'?'Switch to light theme':'Switch to dark theme';}}
+let savedTheme='light';try{savedTheme=localStorage.getItem('wa-toolkit-theme')||'light'}catch{}
+applyTheme(savedTheme);
+themeToggle?.addEventListener('click',()=>{const next=document.body.classList.contains('dark')?'light':'dark';applyTheme(next);try{localStorage.setItem('wa-toolkit-theme',next)}catch{}});
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(window.__toast);window.__toast=setTimeout(()=>e.classList.remove('show'),1800)};
 const esc=s=>String(s??'').trim();
 function waUrl(){const phone=esc($('#phone').value).replace(/[+\s()-]/g,'');const msg=esc($('#message').value);if(!/^\d{6,15}$/.test(phone)){return ''}return 'https://wa.me/'+phone+(msg?'?text='+encodeURIComponent(msg):'')}
@@ -13,7 +28,7 @@ const templates={sales:()=>`${esc($('#greeting').value)||'Hello'}${esc($('#custo
 function build(){if($('#template').value!=='custom')$('#builderMessage').value=templates[$('#template').value]()}
 ['greeting','customer','businessName','offer','template'].forEach(id=>$('#'+id).addEventListener('input',build));$('#template').addEventListener('change',build);build();
 $('#copyMessage').onclick=()=>copy($('#builderMessage').value,'Message');
-$('#useMessage').onclick=()=>{$('#message').value=$('#builderMessage').value;refreshWa();location.hash='tools';toast('Message added to link builder')};
+$('#useMessage').onclick=()=>{$('#message').value=$('#builderMessage').value;refreshWa();setTool('click-to-chat');toast('Message added to link builder')};
 function campaign(){const base=esc($('#campaignUrl').value);if(!base){$('#campaignResult').value='';return}try{const u=new URL(base);if(!['http:','https:'].includes(u.protocol))throw new Error('Unsupported protocol');[['utm_source',$('#utmSource').value],['utm_medium',$('#utmMedium').value],['utm_campaign',$('#utmCampaign').value]].forEach(([k,v])=>{if(esc(v))u.searchParams.set(k,esc(v))});$('#campaignResult').value=u.toString()}catch{$('#campaignResult').value='Invalid URL'}}
 ['campaignUrl','utmSource','utmMedium','utmCampaign'].forEach(id=>$('#'+id).addEventListener('input',campaign));
 $('#copyCampaign').onclick=()=>copy($('#campaignResult').value,'Campaign URL');$('#clearCampaign').onclick=()=>{['campaignUrl','utmCampaign','campaignResult'].forEach(id=>$('#'+id).value='');campaign()};

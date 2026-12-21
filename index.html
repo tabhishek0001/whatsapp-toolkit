@@ -3,90 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Free browser-based WhatsApp link and marketing toolkit for click-to-chat links, message templates, UTM links and QR codes.">
-<meta name="theme-color" content="#128c7e">
-<title>WhatsApp Toolkit — Link & Marketing Tools</title>
+<meta name="description" content="Free privacy-first WhatsApp toolkit: create click-to-chat links, message templates, campaign UTM URLs, QR codes and validate WhatsApp links.">
+<meta name="theme-color" content="#f4f5fa">
+<title>Free WhatsApp Link & Marketing Toolkit | Doc Sansar</title>
+<link rel="canonical" href="https://www.docsansar.com/tools/whatsapp-toolkit/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free WhatsApp Link & Marketing Toolkit | Doc Sansar">
+<meta property="og:description" content="Create WhatsApp click-to-chat links, message templates, campaign URLs and QR codes. Free and browser-based.">
+<meta property="og:url" content="https://www.docsansar.com/tools/whatsapp-toolkit/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="WhatsApp Toolkit | Doc Sansar">
+<meta name="twitter:description" content="Build WhatsApp links, messages, campaign URLs and QR codes privately in your browser.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"WhatsApp Toolkit","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"url":"https://www.docsansar.com/tools/whatsapp-toolkit/","description":"Browser-based WhatsApp link, message, UTM campaign, QR code and link validation tools."}</script>
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="./"><span class="brand-mark">W</span><span>WhatsApp Toolkit</span></a>
-  <nav><a href="#tools">Tools</a><a href="#about">About</a></nav>
+<a class="brand" href="./"><span class="brand-mark">W</span><span>WhatsApp<span class="brand-light">Toolkit</span><small>DOC SANSAR · PRODUCTIVITY TOOLS</small></span></a>
+<div class="top-actions"><span class="privacy"><i></i> Your data stays in this browser</span><button id="sharePage" class="icon-btn" type="button" aria-label="Share toolkit" title="Share toolkit">↗</button><button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme" title="Toggle theme">◐</button></div>
 </header>
-
-<main>
-<section class="hero">
-  <div class="eyebrow">FREE · BROWSER-BASED · NO LOGIN</div>
-  <h1>Build better WhatsApp links and campaigns.</h1>
-  <p>Create click-to-chat links, ready-to-send messages, campaign URLs and QR codes without uploading your data.</p>
-  <div class="hero-actions"><a class="btn primary" href="#tools">Start building</a><button class="btn ghost" id="sharePage" type="button">Share toolkit</button></div>
-</section>
-
-<section id="tools" class="tools">
-  <article class="tool-card featured">
-    <div class="tool-head"><span class="tool-icon">↗</span><div><h2>Click-to-Chat Link</h2><p>Generate a WhatsApp link with a pre-filled message.</p></div></div>
-    <div class="grid two">
-      <label>Phone number <input id="phone" inputmode="tel" autocomplete="tel" placeholder="919876543210"><small>Include country code. Do not use +, spaces or dashes.</small></label>
-      <label>Message <textarea id="message" rows="4" placeholder="Hello! I would like to know more about your product."></textarea></label>
-    </div>
-    <div class="result-row"><input id="waLink" readonly placeholder="Your WhatsApp link will appear here"><button class="btn primary" id="copyLink" type="button">Copy link</button></div>
-    <div class="actions"><a id="openChat" class="btn secondary disabled" href="#" target="_blank" rel="noopener">Open WhatsApp</a><button class="btn ghost" id="downloadLink" type="button">Download .txt</button></div>
-  </article>
-
-  <article class="tool-card">
-    <div class="tool-head"><span class="tool-icon">✎</span><div><h2>Message Builder</h2><p>Build a polished message from reusable fields.</p></div></div>
-    <div class="grid two">
-      <label>Greeting <input id="greeting" value="Hello"></label>
-      <label>Name <input id="customer" placeholder="Customer name"></label>
-      <label>Business / brand <input id="businessName" placeholder="Your business"></label>
-      <label>Offer / purpose <input id="offer" placeholder="your latest offer"></label>
-    </div>
-    <label>Template
-      <select id="template">
-        <option value="sales">Sales enquiry</option><option value="support">Customer support</option><option value="followup">Follow-up</option><option value="custom">Custom</option>
-      </select>
-    </label>
-    <label>Message <textarea id="builderMessage" rows="6"></textarea></label>
-    <div class="actions"><button class="btn primary" id="copyMessage" type="button">Copy message</button><button class="btn ghost" id="useMessage" type="button">Use in link builder</button></div>
-  </article>
-
-  <article class="tool-card">
-    <div class="tool-head"><span class="tool-icon">#</span><div><h2>Campaign Link Builder</h2><p>Add UTM tracking to a WhatsApp destination or landing page.</p></div></div>
-    <label>Destination URL <input id="campaignUrl" type="url" placeholder="https://example.com/offer"></label>
-    <div class="grid three">
-      <label>Source <input id="utmSource" value="whatsapp"></label>
-      <label>Medium <input id="utmMedium" value="chat"></label>
-      <label>Campaign <input id="utmCampaign" placeholder="summer-sale"></label>
-    </div>
-    <div class="result-row"><input id="campaignResult" readonly placeholder="Tracked URL"></div>
-    <div class="actions"><button class="btn primary" id="copyCampaign" type="button">Copy URL</button><button class="btn ghost" id="clearCampaign" type="button">Clear</button></div>
-  </article>
-
-  <article class="tool-card">
-    <div class="tool-head"><span class="tool-icon">▦</span><div><h2>QR Code Generator</h2><p>Generate a shareable QR code for any WhatsApp link or URL.</p></div></div>
-    <label>Content <input id="qrInput" placeholder="Paste a WhatsApp link or URL"></label>
-    <div class="qr-area"><div id="qrCode" class="qr-placeholder">Enter content to generate QR</div></div>
-    <div class="actions"><button class="btn primary" id="downloadQr" type="button" disabled>Download PNG</button><button class="btn ghost" id="copyQrSource" type="button">Copy content</button></div>
-  </article>
-
-  <article class="tool-card">
-    <div class="tool-head"><span class="tool-icon">✓</span><div><h2>Link Checker</h2><p>Validate and inspect a WhatsApp click-to-chat link.</p></div></div>
-    <div class="result-row"><input id="checkInput" placeholder="https://wa.me/919876543210?text=Hello"><button class="btn primary" id="checkLink" type="button">Check</button></div>
-    <div id="checkResult" class="status neutral">Paste a wa.me or WhatsApp click-to-chat link.</div>
-  </article>
-</section>
-
-<section id="about" class="info">
-  <h2>Privacy-first by design</h2>
-  <p>Phone numbers, messages and campaign values are processed in your browser. Nothing in this toolkit is uploaded to a server.</p>
-  <div class="notes"><span>✓ No account required</span><span>✓ No phone-number storage</span><span>✓ Static and GitHub Pages friendly</span><span>✓ Uses official wa.me link format</span></div>
-</section>
-</main>
-
-<footer><span>© 2026 WhatsApp Toolkit</span><span>Browser-only utility</span></footer>
+<main class="shell">
+<section class="hero"><div><p class="eyebrow">A SIMPLER WAY TO CONNECT</p><h1>WhatsApp links.<br><span>Ready to share.</span></h1><p class="hero-copy">Create click-to-chat links, reusable messages, tracked campaign URLs and QR codes in one privacy-first workspace.</p></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="formula-card">wa.me / message</div><div class="formula-small">LINK · CHAT · SHARE</div></div></section>
+<div class="workspace">
+<aside class="sidebar"><div class="side-heading">WHATSAPP TOOLS</div><nav id="toolNav" aria-label="WhatsApp tools">
+<button class="nav-item active" data-tool="click-to-chat"><span>↗</span>Click-to-chat link</button>
+<button class="nav-item" data-tool="message-builder"><span>✎</span>Message builder</button>
+<button class="nav-item" data-tool="campaign-builder"><span>#</span>Campaign URL builder</button>
+<button class="nav-item" data-tool="qr-generator"><span>▦</span>QR code generator</button>
+<button class="nav-item" data-tool="link-checker"><span>✓</span>WhatsApp link checker</button>
+</nav><div class="sidebar-note"><span>✦</span><p><b>Privacy-first by design</b><br>Phone numbers, messages and campaign values stay on your device.</p></div></aside>
+<section class="tool-workspace">
+<section class="tool-panel active" id="click-to-chat" data-panel="click-to-chat"><div class="panel-head"><div><p class="eyebrow">LINK GENERATOR</p><h2>Click-to-chat link</h2><p>Create a WhatsApp link with a pre-filled message.</p></div><span class="tool-index">01 / 05</span></div><div class="tool-content">
+<div class="field-grid"><div class="field"><label for="phone">Phone number</label><input id="phone" inputmode="tel" autocomplete="tel" placeholder="919876543210"><small>Include country code. Do not use +, spaces or dashes.</small></div><div class="field"><label for="message">Message</label><textarea id="message" rows="4" placeholder="Hello! I would like to know more about your product."></textarea></div></div>
+<div class="result-row"><input id="waLink" readonly placeholder="Your WhatsApp link will appear here" aria-label="Generated WhatsApp link"><button class="btn primary" id="copyLink" type="button">Copy link</button></div>
+<div class="actions"><a id="openChat" class="btn secondary disabled" href="#" target="_blank" rel="noopener">Open WhatsApp</a><button class="btn ghost" id="downloadLink" type="button">Download .txt</button></div>
+</div><div class="panel-foot"><span>Generated locally using the official wa.me URL format.</span><a href="click-to-chat-link/index.html">About this tool ↗</a></div></section>
+<section class="tool-panel" id="message-builder" data-panel="message-builder"><div class="panel-head"><div><p class="eyebrow">MESSAGE TEMPLATES</p><h2>Message builder</h2><p>Build a polished WhatsApp message from reusable fields.</p></div><span class="tool-index">02 / 05</span></div><div class="tool-content">
+<div class="field-grid"><div class="field"><label for="greeting">Greeting</label><input id="greeting" value="Hello"></div><div class="field"><label for="customer">Name</label><input id="customer" placeholder="Customer name"></div><div class="field"><label for="businessName">Business / brand</label><input id="businessName" placeholder="Your business"></div><div class="field"><label for="offer">Offer / purpose</label><input id="offer" placeholder="your latest offer"></div></div>
+<div class="field" style="margin-top:16px"><label for="template">Template</label><select id="template"><option value="sales">Sales enquiry</option><option value="support">Customer support</option><option value="followup">Follow-up</option><option value="custom">Custom</option></select></div>
+<div class="field" style="margin-top:16px"><label for="builderMessage">Message</label><textarea id="builderMessage" rows="6"></textarea></div>
+<div class="actions"><button class="btn primary" id="copyMessage" type="button">Copy message</button><button class="btn secondary" id="useMessage" type="button">Use in link builder</button></div>
+</div><div class="panel-foot"><span>Draft and customize messages locally.</span><a href="whatsapp-message-builder/index.html">About this tool ↗</a></div></section>
+<section class="tool-panel" id="campaign-builder" data-panel="campaign-builder"><div class="panel-head"><div><p class="eyebrow">CAMPAIGN TRACKING</p><h2>Campaign URL builder</h2><p>Add UTM tracking parameters to a WhatsApp destination or landing page.</p></div><span class="tool-index">03 / 05</span></div><div class="tool-content">
+<div class="field"><label for="campaignUrl">Destination URL</label><input id="campaignUrl" type="url" placeholder="https://example.com/offer"></div>
+<div class="field-grid three" style="margin-top:16px"><div class="field"><label for="utmSource">Source</label><input id="utmSource" value="whatsapp"></div><div class="field"><label for="utmMedium">Medium</label><input id="utmMedium" value="chat"></div><div class="field"><label for="utmCampaign">Campaign</label><input id="utmCampaign" placeholder="summer-sale"></div></div>
+<div class="result-row"><input id="campaignResult" readonly placeholder="Tracked URL" aria-label="Generated campaign URL"></div>
+<div class="actions"><button class="btn primary" id="copyCampaign" type="button">Copy URL</button><button class="btn ghost" id="clearCampaign" type="button">Clear</button></div>
+</div><div class="panel-foot"><span>UTM values are added with the URL API.</span><a href="whatsapp-utm-builder/index.html">About this tool ↗</a></div></section>
+<section class="tool-panel" id="qr-generator" data-panel="qr-generator"><div class="panel-head"><div><p class="eyebrow">SCAN TO OPEN</p><h2>QR code generator</h2><p>Generate a downloadable QR code for a WhatsApp link or any URL.</p></div><span class="tool-index">04 / 05</span></div><div class="tool-content">
+<div class="field"><label for="qrInput">Content</label><input id="qrInput" placeholder="Paste a WhatsApp link or URL"></div>
+<div class="qr-area"><div id="qrCode" class="qr-placeholder">Enter content to generate QR</div></div>
+<div class="actions"><button class="btn primary" id="downloadQr" type="button" disabled>Download PNG</button><button class="btn ghost" id="copyQrSource" type="button">Copy content</button></div>
+</div><div class="panel-foot"><span>QR codes are generated in your browser.</span><a href="whatsapp-qr-code-generator/index.html">About this tool ↗</a></div></section>
+<section class="tool-panel" id="link-checker" data-panel="link-checker"><div class="panel-head"><div><p class="eyebrow">URL VALIDATION</p><h2>WhatsApp link checker</h2><p>Validate and inspect a WhatsApp click-to-chat URL.</p></div><span class="tool-index">05 / 05</span></div><div class="tool-content">
+<div class="field"><label for="checkInput">WhatsApp URL</label><input id="checkInput" placeholder="https://wa.me/919876543210?text=Hello"></div>
+<div class="actions"><button class="btn primary" id="checkLink" type="button">Check link</button></div>
+<div id="checkResult" class="status neutral">Paste a wa.me or WhatsApp click-to-chat link.</div>
+</div><div class="panel-foot"><span>Checks supported WhatsApp URL hostnames.</span><a href="whatsapp-link-checker/index.html">About this tool ↗</a></div></section>
+</section></div>
+<section class="feature-strip"><div><span class="feature-icon">◇</span><b>Free to use</b><small>No account or subscription required.</small></div><div><span class="feature-icon">⌘</span><b>Private by design</b><small>Your values are not uploaded.</small></div><div><span class="feature-icon">▣</span><b>Works in your browser</b><small>Lightweight static toolkit.</small></div></section>
+<section class="directory"><div class="directory-head"><p class="eyebrow">EXPLORE THE TOOLKIT</p><h2>One useful tool for every WhatsApp task.</h2><p>Choose a tool to learn how it works, then open it directly in the workspace.</p></div><div class="directory-grid">
+<a href="click-to-chat-link/"><b>Click-to-chat link generator</b><span>Create wa.me links with pre-filled messages.</span><i>Explore tool ↗</i></a>
+<a href="whatsapp-message-builder/"><b>WhatsApp message builder</b><span>Prepare reusable sales, support and follow-up messages.</span><i>Explore tool ↗</i></a>
+<a href="whatsapp-utm-builder/"><b>WhatsApp UTM builder</b><span>Add campaign tracking parameters to URLs.</span><i>Explore tool ↗</i></a>
+<a href="whatsapp-qr-code-generator/"><b>WhatsApp QR code generator</b><span>Turn links and text into downloadable QR codes.</span><i>Explore tool ↗</i></a>
+<a href="whatsapp-link-checker/"><b>WhatsApp link checker</b><span>Check whether a URL uses a supported WhatsApp host.</span><i>Explore tool ↗</i></a>
+</div></section>
+<section class="feature-strip"><div><span class="feature-icon">✓</span><b>No account required</b><small>Start using tools immediately.</small></div><div><span class="feature-icon">◈</span><b>No phone-number storage</b><small>Inputs stay in your browser session.</small></div><div><span class="feature-icon">↗</span><b>Official link format</b><small>Uses supported WhatsApp destinations.</small></div></section>
+<footer><span>© 2026 WhatsApp Toolkit · Doc Sansar</span><span>Browser-only utility</span><a href="https://www.docsansar.com/tools/">More free tools ↗</a></footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 <script src="assets/js/app.js" defer></script>
-</body>
-</html>
+</main></body></html>
